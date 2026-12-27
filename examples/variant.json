@@ -1,0 +1,137 @@
+{
+  "name": "Fictional Digital Services Authority",
+  "scenario": "service_disruption",
+  "policy": "delegated",
+  "start": "2027-01-03T02:00",
+  "timezone": "Asia/Bahrain",
+  "seed": 42,
+  "roles": [
+    {
+      "id": "executive",
+      "name": "Executive leadership",
+      "name_ar": "القيادة التنفيذية",
+      "parent": null,
+      "authority": 4,
+      "approval": true,
+      "delay": 15,
+      "service": 25,
+      "availability": 95,
+      "shift": "office",
+      "capacity": 1
+    },
+    {
+      "id": "director",
+      "name": "Department director",
+      "name_ar": "مدير الإدارة",
+      "parent": "executive",
+      "authority": 3,
+      "approval": true,
+      "delay": 10,
+      "service": 18,
+      "availability": 95,
+      "shift": "office",
+      "capacity": 1
+    },
+    {
+      "id": "security",
+      "name": "Cybersecurity management",
+      "name_ar": "إدارة الأمن السيبراني",
+      "parent": "director",
+      "authority": 2,
+      "approval": true,
+      "delay": 8,
+      "service": 15,
+      "availability": 98,
+      "shift": "always",
+      "capacity": 1
+    },
+    {
+      "id": "response",
+      "name": "Incident response team",
+      "name_ar": "فريق الاستجابة للحوادث",
+      "parent": "security",
+      "authority": 1,
+      "approval": true,
+      "delay": 4,
+      "service": 10,
+      "availability": 99,
+      "shift": "always",
+      "capacity": 2
+    },
+    {
+      "id": "it",
+      "name": "IT recovery team",
+      "name_ar": "فريق استعادة تقنية المعلومات",
+      "parent": "director",
+      "authority": 1,
+      "approval": false,
+      "delay": 5,
+      "service": 12,
+      "availability": 99,
+      "shift": "always",
+      "capacity": 2
+    },
+    {
+      "id": "legal",
+      "name": "Legal coordination",
+      "name_ar": "التنسيق القانوني",
+      "parent": "director",
+      "authority": 1,
+      "approval": false,
+      "delay": 8,
+      "service": 12,
+      "availability": 100,
+      "shift": "office",
+      "capacity": 1
+    },
+    {
+      "id": "communications",
+      "name": "Communications",
+      "name_ar": "الاتصالات",
+      "parent": "director",
+      "authority": 1,
+      "approval": false,
+      "delay": 6,
+      "service": 10,
+      "availability": 98,
+      "shift": "always",
+      "capacity": 1
+    },
+    {
+      "id": "external",
+      "name": "External coordination",
+      "name_ar": "التنسيق الخارجي",
+      "parent": "executive",
+      "authority": 1,
+      "approval": false,
+      "delay": 8,
+      "service": 15,
+      "availability": 98,
+      "shift": "always",
+      "capacity": 1
+    }
+  ],
+  "calendar": {
+    "workdays": [
+      6,
+      0,
+      1,
+      2,
+      3
+    ],
+    "office_start": 8,
+    "office_end": 15,
+    "ramadan": false,
+    "ramadan_start": 9,
+    "ramadan_end": 14,
+    "holidays": []
+  },
+  "params": {
+    "detection": 12,
+    "response": 45,
+    "recovery": 120,
+    "communication": 8,
+    "emergency": true,
+    "incidents": 2
+  }
+}

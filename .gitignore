@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+*.sqlite*
+*.db
+data/
+output/
+.env
+.env.*
+*.pem
+*.key
+*.log
+.DS_Store
+node_modules/
+dist/
